@@ -1,12 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#1E1E1E">
-  <meta name="description" content="Monitor Snapchat Beta TestFlight availability.">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+
+  <meta
+    name="description"
+    content="Monitor Snapchat Beta TestFlight enrollment and get notified when spots become available."
+  >
 
   <title>Snapchat Beta Monitor</title>
 
@@ -16,185 +24,458 @@
 </head>
 
 <body>
+
   <div class="app-shell">
 
+    <!-- HEADER -->
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Snapchat Beta Monitor home">
-        <span class="brand-icon" aria-hidden="true">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
           <svg viewBox="0 0 512 512">
             <path
-              d="M256 80 C165 80 120 151 120 242 L120 360
-              C120 380 145 390 163 373 L190 351
-              C208 385 226 399 256 399
-              C286 399 304 385 322 351
-              L349 373 C367 390 392 380 392 360
-              L392 242 C392 151 347 80 256 80Z"
-              fill="white"
-              stroke="#1E1E1E"
+              d="M256 80
+                C165 80 120 151 120 242
+                L120 360
+                C120 380 145 390 163 373
+                L190 351
+                C208 385 226 399 256 399
+                C286 399 304 385 322 351
+                L349 373
+                C367 390 392 380 392 360
+                L392 242
+                C392 151 347 80 256 80Z"
+              fill="#FFFFFF"
+              stroke="#000000"
               stroke-width="16"
               stroke-linejoin="round"
             />
-            <circle cx="211" cy="236" r="13" fill="#1E1E1E"/>
-            <circle cx="301" cy="236" r="13" fill="#1E1E1E"/>
+            <circle cx="211" cy="236" r="13" fill="#000000"/>
+            <circle cx="301" cy="236" r="13" fill="#000000"/>
           </svg>
-        </span>
+        </div>
 
-        <span class="brand-name">Beta Monitor</span>
-      </a>
+        <div class="brand-text">
+          <span class="brand-title">Beta Monitor</span>
+          <span class="brand-subtitle">SNAPCHAT TESTFLIGHT</span>
+        </div>
+      </div>
 
-      <span class="topbar-label">Snapchat</span>
+      <button
+        id="refreshButton"
+        class="icon-button"
+        type="button"
+        aria-label="Refresh status"
+        title="Refresh status"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20 7v5h-5M4 17v-5h5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
     </header>
 
-    <main>
 
-      <section class="intro">
-        <p class="eyebrow">TESTFLIGHT TRACKER</p>
-        <h1>Snapchat Beta</h1>
+    <main class="main-content">
+
+      <!-- INTRODUCTION -->
+      <section class="intro-section">
+        <p class="eyebrow">REAL-TIME MONITORING</p>
+
+        <h1>
+          Snapchat Beta
+          <span>Monitor</span>
+        </h1>
+
         <p class="intro-description">
-          Track beta enrollment and get notified when new spots become available.
+          Keep track of TestFlight enrollment and know when
+          new beta invitations become available.
         </p>
       </section>
 
-      <section class="status-card panel" aria-labelledby="statusTitle">
 
-        <div class="status-card-top">
+      <!-- ENROLLMENT STATUS -->
+      <section class="status-section">
+
+        <div class="section-heading">
           <div>
-            <p class="eyebrow">CURRENT ENROLLMENT</p>
-            <h2 id="statusTitle">Checking status...</h2>
+            <p class="eyebrow">ENROLLMENT</p>
+            <h2>Current status</h2>
           </div>
 
-          <span id="statusPill" class="status-pill status-unknown">
-            UNKNOWN
+          <span class="live-indicator">
+            <span class="live-dot"></span>
+            MONITORING
           </span>
         </div>
 
-        <p id="statusReason" class="status-reason" aria-live="polite">
-          Waiting for the first status update.
-        </p>
 
-        <div class="status-divider"></div>
+        <div class="status-card">
 
-        <div class="status-details">
-          <div class="detail-item">
-            <span class="detail-label">Beta invites</span>
-            <strong id="inviteCount" class="detail-value">—</strong>
+          <div class="status-card-top">
+            <span class="status-label">TESTFLIGHT STATUS</span>
+
+            <span
+              id="statusPill"
+              class="status-pill unknown"
+            >
+              UNKNOWN
+            </span>
           </div>
 
-          <div class="detail-item">
-            <span class="detail-label">Last checked</span>
-            <strong id="lastChecked" class="detail-value">Never</strong>
+
+          <div class="status-main">
+            <h2 id="statusTitle">
+              Checking availability...
+            </h2>
+
+            <p id="statusReason" class="status-reason">
+              Waiting for the first successful monitor check.
+            </p>
           </div>
 
-          <div class="detail-item">
-            <span class="detail-label">Next check</span>
-            <strong id="nextCheck" class="detail-value">Automatic</strong>
+
+          <div class="status-divider"></div>
+
+
+          <div class="invite-counter">
+            <div class="invite-counter-info">
+              <span class="counter-label">BETA INVITATIONS</span>
+              <span class="counter-description">
+                Reported by Snapchat
+              </span>
+            </div>
+
+            <div
+              id="inviteCount"
+              class="counter-value"
+            >
+              —
+            </div>
           </div>
+
+
+          <a
+            id="joinButton"
+            class="primary-button"
+            href="https://testflight.apple.com/join/p7hGbZUR"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Open TestFlight</span>
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M7 17 17 7M7 7h10v10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+
+          <p class="button-disclaimer">
+            Availability is ultimately confirmed by Apple.
+          </p>
+
         </div>
-
-        <a
-          id="joinButton"
-          class="primary-button"
-          href="https://testflight.apple.com/join/p7hGbZUR"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open TestFlight
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <button id="refreshButton" class="secondary-button" type="button">
-          <span aria-hidden="true">↻</span>
-          Refresh status
-        </button>
 
       </section>
 
-      <section class="notification-card panel" aria-labelledby="notificationHeading">
+
+      <!-- MONITOR ACTIVITY -->
+      <section class="activity-section">
+
         <div class="section-heading">
           <div>
-            <p class="eyebrow">ALERTS</p>
-            <h2 id="notificationHeading">Notifications</h2>
+            <p class="eyebrow">SYSTEM ACTIVITY</p>
+            <h2>Monitor activity</h2>
           </div>
-
-          <span class="section-icon notification-icon" aria-hidden="true">↗</span>
         </div>
 
-        <p class="section-description">
-          Enable notifications to receive alerts when the monitor detects a change.
-        </p>
 
-        <button id="notificationButton" class="accent-button" type="button">
-          Enable notifications
-        </button>
+        <div class="activity-card">
 
-        <p id="notificationStatus" class="small-status" aria-live="polite">
-          Notifications have not been enabled.
-        </p>
+          <div class="activity-row">
+            <div class="activity-icon blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M12 7v5l3 2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
 
-        <p class="notification-note">
-          Local notifications require the PWA to be active. For alerts while it is
-          closed, use GitHub repository notifications.
-        </p>
+            <div class="activity-info">
+              <span class="activity-title">Last checked</span>
+              <span class="activity-description">
+                Latest successful monitor run
+              </span>
+            </div>
+
+            <span
+              id="lastChecked"
+              class="activity-value tabular-nums"
+            >
+              —
+            </span>
+          </div>
+
+
+          <div class="activity-divider"></div>
+
+
+          <div class="activity-row">
+            <div class="activity-icon yellow">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+              </svg>
+            </div>
+
+            <div class="activity-info">
+              <span class="activity-title">Next expected check</span>
+              <span class="activity-description">
+                GitHub Actions schedule
+              </span>
+            </div>
+
+            <span
+              id="nextCheck"
+              class="activity-value tabular-nums"
+            >
+              —
+            </span>
+          </div>
+
+        </div>
+
       </section>
 
-      <section class="history-card panel" aria-labelledby="historyHeading">
+
+      <!-- NOTIFICATIONS -->
+      <section class="notifications-section">
+
         <div class="section-heading">
           <div>
-            <p class="eyebrow">ACTIVITY</p>
-            <h2 id="historyHeading">Status history</h2>
+            <p class="eyebrow">STAY UPDATED</p>
+            <h2>Notifications</h2>
+          </div>
+        </div>
+
+
+        <div class="notification-card">
+
+          <div class="notification-top">
+            <div class="notification-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <div class="notification-info">
+              <span class="activity-title">
+                Enable notifications
+              </span>
+
+              <span class="activity-description">
+                Get notified about availability changes.
+              </span>
+            </div>
           </div>
 
-          <span class="section-icon history-icon" aria-hidden="true">⌁</span>
+
+          <button
+            id="notificationButton"
+            class="secondary-button"
+            type="button"
+          >
+            Enable notifications
+          </button>
+
+          <p
+            id="notificationStatus"
+            class="notification-status"
+            aria-live="polite"
+          >
+            Notifications have not been enabled.
+          </p>
+
         </div>
 
-        <div id="history" class="history-list" aria-live="polite">
-          <p class="empty-state">No status changes recorded yet.</p>
-        </div>
       </section>
 
-      <section class="diagnostics-card panel" aria-labelledby="diagnosticsHeading">
+
+      <!-- STATUS HISTORY -->
+      <section class="history-section">
+
         <div class="section-heading">
           <div>
-            <p class="eyebrow">SYSTEM</p>
-            <h2 id="diagnosticsHeading">Diagnostics</h2>
+            <p class="eyebrow">PREVIOUS CHANGES</p>
+            <h2>Status history</h2>
           </div>
-
-          <span class="section-icon diagnostics-icon" aria-hidden="true">⚙</span>
         </div>
 
-        <p class="section-description">
-          Test the PWA, status data, service worker, and notification support.
-        </p>
 
-        <button
-          id="testEverythingButton"
-          class="secondary-button test-button"
-          type="button"
-        >
-          Run all tests
-        </button>
-
-        <div
-          id="testSummary"
-          class="test-summary"
-          role="status"
-          aria-live="polite"
-        >
-          No tests have been run.
+        <div class="history-card">
+          <div id="history" class="history-list">
+            <div class="empty-history">
+              <span class="empty-history-icon">◷</span>
+              <span>No status changes recorded yet.</span>
+            </div>
+          </div>
         </div>
 
-        <div id="testResults" class="test-results" aria-live="polite"></div>
       </section>
 
+
+      <!-- DIAGNOSTICS -->
+      <section class="diagnostics-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SYSTEM HEALTH</p>
+            <h2>Diagnostics</h2>
+          </div>
+
+          <span class="diagnostic-icon">⚙️</span>
+        </div>
+
+
+        <div class="diagnostics-card">
+
+          <div class="diagnostics-intro">
+            <h3>Test everything</h3>
+
+            <p>
+              Run checks on the PWA, status data, service worker,
+              notification support and other essential components.
+            </p>
+          </div>
+
+
+          <button
+            id="testEverythingButton"
+            class="secondary-button test-button"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              />
+            </svg>
+
+            <span>Run all tests</span>
+          </button>
+
+
+          <div
+            id="testSummary"
+            class="test-summary"
+            aria-live="polite"
+          >
+            No tests have been run.
+          </div>
+
+
+          <div
+            id="testResults"
+            class="test-results"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- FOOTER -->
       <footer class="footer">
-        <p>Snapchat Beta Monitor</p>
-        <p>Monitoring powered by GitHub Actions.</p>
-        <p id="updatedAt">Waiting for first update.</p>
+
+        <div class="footer-line"></div>
+
+        <p class="footer-brand">
+          SNAPCHAT BETA MONITOR
+        </p>
+
+        <p class="footer-description">
+          Independent monitoring tool. Not affiliated with Snapchat
+          or Apple.
+        </p>
+
+        <p
+          id="updatedAt"
+          class="footer-updated tabular-nums"
+        >
+          Last interface update: —
+        </p>
+
       </footer>
 
     </main>
+
   </div>
 
+
   <script src="./app.js"></script>
+
 </body>
 </html>
