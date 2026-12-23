@@ -1,0 +1,15 @@
+{
+  "checkedAt": null,
+  "source": "https://www.snapchat.com/beta",
+  "inviteCount": null,
+  "testFlightUrl": "https://testflight.apple.com/join/p7hGbZUR",
+  "enrollment": {
+    "status": "unknown",
+    "reason": "Waiting for the first GitHub Actions run."
+  },
+  "previousStatus": "unknown",
+  "changed": false,
+  "becameAvailable": false,
+  "error": null,
+  "history": []
+}
