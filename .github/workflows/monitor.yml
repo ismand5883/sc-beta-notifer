@@ -1,0 +1,71 @@
+name: Snapchat Beta Monitor
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: snapchat-beta-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Snapchat Beta
+        run: node scripts/check-beta.mjs
+
+      - name: Read result
+        id: result
+        run: |
+          echo "status=$(node -p "require('./docs/status.json').enrollment.status")" >> "$GITHUB_OUTPUT"
+          echo "available=$(node -p "String(require('./docs/status.json').becameAvailable)")" >> "$GITHUB_OUTPUT"
+
+      - name: Commit status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add docs/status.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Snapchat Beta status"
+            git push
+          fi
+
+      - name: Notify through GitHub Issues
+        if: steps.result.outputs.available == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          BODY="Snapchat Beta may have open TestFlight spots!
+
+          The monitor detected that enrollment changed to AVAILABLE.
+
+          Join here:
+          https://testflight.apple.com/join/p7hGbZUR
+
+          Check the PWA for the latest information:
+          https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+          Please confirm availability in TestFlight."
+
+          gh issue create \
+            --title "Snapchat Beta spots may be available!" \
+            --body "$BODY"
