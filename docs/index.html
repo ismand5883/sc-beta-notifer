@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#111111">
+
+  <meta
+    name="description"
+    content="Monitor Snapchat iOS Beta availability."
+  >
+
+  <link rel="manifest" href="./manifest.webmanifest">
+
+  <link rel="icon" href="./icon.svg">
+
+  <link rel="apple-touch-icon" href="./icon.svg">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <title>Snapchat Beta Monitor</title>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header">
+
+      <div class="logo">👻</div>
+
+      <div class="brand">
+        <p class="eyebrow">TESTFLIGHT TRACKER</p>
+        <h1>Snapchat Beta Monitor</h1>
+      </div>
+
+      <button id="refreshButton" class="refresh">
+        ↻
+      </button>
+
+    </header>
+
+    <section class="status-card">
+
+      <div class="status-header">
+
+        <span class="eyebrow">
+          IOS ENROLLMENT
+        </span>
+
+        <span id="statusPill" class="pill unknown">
+          CHECKING
+        </span>
+
+      </div>
+
+      <h2 id="statusTitle">
+        Checking status...
+      </h2>
+
+      <p id="statusReason">
+        Waiting for the latest result.
+      </p>
+
+      <a
+        id="joinButton"
+        class="join-button"
+        href="https://testflight.apple.com/join/p7hGbZUR"
+        target="_blank"
+        rel="noopener"
+      >
+        Open TestFlight ↗
+      </a>
+
+    </section>
+
+    <section class="stats">
+
+      <article class="stat">
+
+        <p class="eyebrow">
+          BETA INVITES
+        </p>
+
+        <strong id="inviteCount">—</strong>
+
+        <span>Reported by Snapchat</span>
+
+      </article>
+
+      <article class="stat">
+
+        <p class="eyebrow">
+          LAST CHECKED
+        </p>
+
+        <strong id="lastChecked">—</strong>
+
+        <span id="nextCheck">
+          Every 5 minutes
+        </span>
+
+      </article>
+
+    </section>
+
+    <section class="panel">
+
+      <h3>Notifications 🔔</h3>
+
+      <p>
+        Get an alert when the beta becomes available.
+      </p>
+
+      <button
+        id="notificationButton"
+        class="notification-button"
+      >
+        Enable notifications
+      </button>
+
+      <p id="notificationStatus" class="small">
+        Notifications are not enabled.
+      </p>
+
+    </section>
+
+    <section class="panel">
+
+      <h3>Status history</h3>
+
+      <div id="history">
+        No history yet.
+      </div>
+
+    </section>
+
+    <footer>
+
+      <p>
+        Source:
+        <a href="https://www.snapchat.com/beta">
+          Snapchat Beta
+        </a>
+      </p>
+
+      <p>
+        Powered by GitHub Actions.
+      </p>
+
+      <p id="updatedAt">
+        Waiting for first check...
+      </p>
+
+    </footer>
+
+  </main>
+
+  <script src="./app.js" defer></script>
+
+</body>
+</html>
