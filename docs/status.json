@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-25T02:32:12.735Z",
+  "checkedAt": "2026-12-25T03:26:34.833Z",
   "source": "https://www.snapchat.com/beta",
-  "inviteCount": 1110,
+  "inviteCount": 1092,
   "testFlightUrl": "https://testflight.apple.com/join/p7hGbZUR",
   "enrollment": {
     "status": "available",
     "reason": "Apple's page contains a recognizable enrollment action."
   },
-  "previousStatus": "full",
-  "changed": true,
-  "becameAvailable": true,
+  "previousStatus": "available",
+  "changed": false,
+  "becameAvailable": false,
   "error": null,
   "history": [
     {
